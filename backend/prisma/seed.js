@@ -1,6 +1,10 @@
 // Isi data awal (dummy) ke database supaya aplikasi ada yang ditampilkan.
 // Jalankan: npm run seed
 
+
+const bcrypt = require("bcryptjs"); // ini untuk encypt passsword
+const hashedPassword = await bcrypt.hash("12345678", 10);   // password 12345678 di ubah jadi bentuk hash supaya password lebih aman atau enkripsi
+
 require("dotenv").config();
 const { PrismaClient } = require("@prisma/client");
 
@@ -14,13 +18,13 @@ async function main() {
   await prisma.user.deleteMany();
 
   const erick = await prisma.user.create({
-    data: { nama: "Erick", email: "erick@mail.com", password: "123456", role: "mahasiswa" },
+    data: { nama: "Erick", email: "erick@mail.com", password: hashedPassword, role: "mahasiswa" },
   });
   const william = await prisma.user.create({
-    data: { nama: "William", email: "william@mail.com", password: "123456", role: "mahasiswa" },
+    data: { nama: "William", email: "william@mail.com", password: hashedPassword, role: "mahasiswa" },
   });
   await prisma.user.create({
-    data: { nama: "Jordan", email: "jordan@mail.com", password: "123456", role: "mahasiswa" },
+    data: { nama: "Jordan", email: "jordan@mail.com", password: hashedPassword, role: "mahasiswa" },
   });
 
   await prisma.course.create({

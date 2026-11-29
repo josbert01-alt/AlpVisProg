@@ -1,7 +1,7 @@
 require("dotenv").config();
 const express = require("express");
 const path = require("path");
-
+const authRoutes = require("./routes/authRoutes"); 
 const courseRoutes = require("./routes/courseRoutes");
 
 const app = express();
@@ -17,6 +17,7 @@ app.get("/", (req, res) => {
   res.json({ message: "Server ALP jalan" });
 });
 app.use("/courses", courseRoutes);
+app.use("/auth", authRoutes);
 
 app.listen(PORT, () => {
   console.log(`Server jalan di http://localhost:${PORT}`);

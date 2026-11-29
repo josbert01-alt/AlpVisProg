@@ -79,9 +79,38 @@ fun AppNavHost() {
     ) { innerPadding ->
         NavHost(
             navController = navController,
-            startDestination = HomeRoute,
+            startDestination = LoginRoute,
             modifier = Modifier.padding(innerPadding).consumeWindowInsets(innerPadding),
         ) {
+            //login
+            composable<LoginRoute> {
+                LoginScreen(
+                    onSignUpClick = {
+                        navController.navigate(SignUpRoute)
+                    },
+                    onLoginSuccess = {
+                        navController.navigate(HomeRoute) {
+                            popUpTo<LoginRoute> {
+                                inclusive = true
+                            }
+                        }
+                    }
+                )
+            }
+
+            composable<SignUpRoute> {
+                SignUpScreen(
+                    onLoginClick = {
+                        navController.popBackStack()
+                    },
+                    onRegisterSuccess = {
+                        navController.popBackStack()
+                    }
+                )
+            }
+
+
+            //home
             composable<HomeRoute> {
                 HomeScreen(
                     onCourseClick = { courseId -> navController.navigate(CourseClassRoute(courseId)) },

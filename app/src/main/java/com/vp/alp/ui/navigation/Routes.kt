@@ -20,3 +20,12 @@ data object ProfileRoute
 // ---- halaman lain ----
 @Serializable
 data class CourseClassRoute(val courseId: Int)
+
+
+//login & register
+@Serializable
+data object LoginRoute
+
+@Serializable
+data object SignUpRoute
+
