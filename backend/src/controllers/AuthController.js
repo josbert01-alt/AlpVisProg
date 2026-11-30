@@ -90,6 +90,8 @@ async function login(req, res) {
       user.password
     );
 
+        console.log("[LOGIN] Password cocok:", passwordMatch);
+
     if (!passwordMatch) {
       return res.status(401).json({
         message: "Email atau password salah"

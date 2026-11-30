@@ -3,7 +3,6 @@
 
 
 const bcrypt = require("bcryptjs"); // ini untuk encypt passsword
-const hashedPassword = await bcrypt.hash("12345678", 10);   // password 12345678 di ubah jadi bentuk hash supaya password lebih aman atau enkripsi
 
 require("dotenv").config();
 const { PrismaClient } = require("@prisma/client");
@@ -11,6 +10,8 @@ const { PrismaClient } = require("@prisma/client");
 const prisma = new PrismaClient();
 
 async function main() {
+  const hashedPassword = await bcrypt.hash("12345678", 10);   // password 12345678 di ubah jadi bentuk hash supaya password lebih aman atau enkripsi
+
   // hapus data lama dulu biar tidak dobel kalau seed dijalankan ulang
   await prisma.page.deleteMany();
   await prisma.topik.deleteMany();
@@ -20,6 +21,12 @@ async function main() {
   const erick = await prisma.user.create({
     data: { nama: "Erick", email: "erick@mail.com", password: hashedPassword, role: "mahasiswa" },
   });
+
+console.log(
+    "Seed password valid:",
+    await bcrypt.compare("12345678", erick.password)
+);
+
   const william = await prisma.user.create({
     data: { nama: "William", email: "william@mail.com", password: hashedPassword, role: "mahasiswa" },
   });
