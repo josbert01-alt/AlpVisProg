@@ -1,6 +1,7 @@
 
 package com.vp.alp.viewmodels
 
+import android.util.Log
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.initializer
@@ -64,6 +65,8 @@ class AuthViewModel(private val repository: AuthRepository) : ViewModel() {
         viewModelScope.launch {
             _uiState.value = AuthUiState.Loading
 
+            Log.d("Register fun called", "Register fun called nama : ${nama}, ${email}, ${password}")
+
             try {
                 val response = repository.register(nama, email, password)
 
@@ -83,6 +86,8 @@ class AuthViewModel(private val repository: AuthRepository) : ViewModel() {
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
+                Log.e("REGISTER", "Gagal memproses respons register", e)
+
                 _uiState.value = AuthUiState.Error(
                     "Tidak dapat terhubung ke server"
                 )

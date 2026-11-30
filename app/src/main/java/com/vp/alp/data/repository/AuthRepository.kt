@@ -1,5 +1,6 @@
 package com.vp.alp.data.repository
 
+import android.util.Log
 import com.vp.alp.data.remote.AlpApi
 import com.vp.alp.domain.model.Auth
 import com.vp.alp.domain.model.Login
@@ -17,6 +18,7 @@ class AuthRepository(
     }
 
     suspend fun register(nama: String, email: String,password: String ): Response<Auth> {
+        Log.d("Register REPOSITORY AUTH called", "REPOSITORY AUTH nama : ${nama}, ${email}, ${password}")
         return api.register(
             Register(nama, email, password)
         )
