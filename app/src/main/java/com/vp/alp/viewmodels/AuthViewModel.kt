@@ -6,11 +6,13 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
+import com.vp.alp.data.remote.dto.UserDto
 import com.vp.alp.data.repository.AuthRepository
 import com.vp.alp.di.ServiceLocator
 import com.vp.alp.domain.model.Auth
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 
@@ -30,6 +32,9 @@ class AuthViewModel(private val repository: AuthRepository) : ViewModel() {
     val uiState = _uiState.asStateFlow()
 
 
+    private val _pembuatId = MutableStateFlow<Int?>(null)
+    val pembuatId: StateFlow<Int?> = _pembuatId.asStateFlow()
+
     fun login(email: String, password: String) {
 
         viewModelScope.launch {
@@ -41,6 +46,9 @@ class AuthViewModel(private val repository: AuthRepository) : ViewModel() {
                 val body = response.body()
 
                 if (response.isSuccessful && body != null) {
+
+                    _pembuatId.value = body.user?.id //mengambil id user untuk fitur create course (william)
+
                     _uiState.value = AuthUiState.Success(
                         response = body,
                         action = AuthAction.LOGIN
