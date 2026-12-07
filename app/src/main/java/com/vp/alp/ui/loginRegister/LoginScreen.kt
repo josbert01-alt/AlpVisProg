@@ -1,18 +1,29 @@
 package com.vp.alp.ui.loginRegister
 
 
+import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.FastOutSlowInEasing
+import androidx.compose.animation.core.tween
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import com.vp.alp.R.drawable.loginmascot
 
 @Composable
 fun LoginScreen(
@@ -25,107 +36,139 @@ fun LoginScreen(
     var password by rememberSaveable { mutableStateOf("") }
     var passwordVisible by rememberSaveable { mutableStateOf(false) }
 
-    Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .padding(24.dp),
-        verticalArrangement = Arrangement.Center
-    ) {
-        Text(
-            text = "Welcome Back!",
-            style = MaterialTheme.typography.headlineMedium
-        )
+    // 1. Tentukan posisi awal gambar di bawah layar (misal: 300.dp di bawah posisi normal)
+    val offsetY = remember { Animatable(50f) }
 
-        Spacer(modifier = Modifier.height(8.dp))
-
-        Text(
-            text = "Login untuk melanjutkan pembelajaran anda",
-            style = MaterialTheme.typography.bodyMedium
-        )
-
-        Spacer(modifier = Modifier.height(32.dp))
-
-        OutlinedTextField(
-            value = email,
-            onValueChange = { email = it },
-            label = { Text("Email") },
-            placeholder = { Text("Masukkan email") },
-            singleLine = true,
-            keyboardOptions = KeyboardOptions(
-                keyboardType = KeyboardType.Email
-            ),
-            modifier = Modifier.fillMaxWidth(),
-            enabled = !isLoading
-        )
-
-        Spacer(modifier = Modifier.height(16.dp))
-
-        OutlinedTextField(
-            value = password,
-            onValueChange = { password = it },
-            label = { Text("Password") },
-            placeholder = { Text("Masukkan password") },
-            singleLine = true,
-            visualTransformation = if (passwordVisible) {
-                VisualTransformation.None
-            } else {
-                PasswordVisualTransformation()
-            },
-            trailingIcon = {
-                TextButton(
-                    onClick = {
-                        passwordVisible = !passwordVisible
-                    }
-                ) {
-                    Text(if (passwordVisible) "Hide" else "Show")
-                }
-            },
-            modifier = Modifier.fillMaxWidth(),
-            enabled = !isLoading
-        )
-
-        if (errorMessage != null) {
-            Spacer(modifier = Modifier.height(12.dp))
-            Text(
-                text = errorMessage,
-                color = MaterialTheme.colorScheme.error
+    // 2. Jalankan animasi naik ke posisi normal (0f) saat layar pertama kali muncul
+    LaunchedEffect(Unit) {
+        offsetY.animateTo(
+            targetValue = 0f,
+            animationSpec = tween(
+                durationMillis = 1300,
+                easing = FastOutSlowInEasing // Mulai cepat lalu melambat halus di akhir
             )
-        }
+        )
+    }
 
-        Spacer(modifier = Modifier.height(24.dp))
-
-        Button(
-            onClick = {
-                onLoginClick(email.trim(), password)
-            },
-            modifier = Modifier.fillMaxWidth(),
-            enabled = !isLoading &&
-                    email.isNotBlank() &&
-                    password.isNotBlank()
-        ) {
-            if (isLoading) {
-                CircularProgressIndicator(
-                    modifier = Modifier.size(20.dp),
-                    strokeWidth = 2.dp
-                )
-            } else {
-                Text("Login")
-            }
-        }
-
-        Spacer(modifier = Modifier.height(16.dp))
+    Box(
+        Modifier.fillMaxSize()
+            .background(color = Color(146,208,80)),
+    ) {
+        Image(painterResource(loginmascot), "Image",
+            modifier = Modifier
+                .offset(y = offsetY.value.dp))
 
         Column(
-            horizontalAlignment = Alignment.CenterHorizontally,
-            modifier = Modifier.fillMaxWidth()
+            modifier = Modifier
+                .fillMaxHeight()
+                .padding(30.dp).padding(bottom = 30.dp),
+            verticalArrangement = Arrangement.Center,
         ) {
-            Text("Belum punya akun? ")
+            Column (
+                modifier = Modifier
+                    .background(color = Color.White, shape = RoundedCornerShape(30.dp))
+                    .padding(6.dp).padding(horizontal = 10.dp),
+                horizontalAlignment = Alignment.CenterHorizontally
+            ){
+                Spacer(modifier = Modifier.height(12.dp))
 
-            TextButton(
-                onClick = onSignUpClick,
-                enabled = !isLoading
-            ) {
-                Text("Sign Up")
+                Text(
+                    text = "WELCOME BACK!",
+                    fontSize = 26.sp,
+                    fontWeight = FontWeight.Black,
+                    color = Color(146,208,80),
+                    style = MaterialTheme.typography.headlineMedium
+                )
+
+                Text(
+                    text = "Login untuk melanjutkan pembelajaran anda",
+                    fontSize = 12.sp,
+                    color = Color.Gray,
+                    style = MaterialTheme.typography.bodyMedium
+                )
+
+                Spacer(modifier = Modifier.height(12.dp))
+
+                OutlinedTextField(
+                    value = email,
+                    onValueChange = { email = it },
+                    label = { Text("Email") },
+                    placeholder = { Text("Masukkan email") },
+                    singleLine = true,
+                    keyboardOptions = KeyboardOptions(
+                        keyboardType = KeyboardType.Email
+                    ),
+                    modifier = Modifier.fillMaxWidth().height(60.dp),
+                    enabled = !isLoading
+                )
+
+
+                OutlinedTextField(
+                    value = password,
+                    onValueChange = { password = it },
+                    label = { Text("Password") },
+                    placeholder = { Text("Masukkan password") },
+                    singleLine = true,
+                    visualTransformation = if (passwordVisible) {
+                        VisualTransformation.None
+                    } else {
+                        PasswordVisualTransformation()
+                    },
+                    trailingIcon = {
+                        TextButton(
+                            onClick = {
+                                passwordVisible = !passwordVisible
+                            }
+                        ) {
+                            Text(if (passwordVisible) "Hide" else "Show")
+                        }
+                    },
+                    modifier = Modifier.fillMaxWidth().height(60.dp),
+                    enabled = !isLoading
+                )
+
+                if (errorMessage != null) {
+                    Spacer(modifier = Modifier.height(12.dp))
+                    Text(
+                        text = errorMessage,
+                        color = MaterialTheme.colorScheme.error
+                    )
+                }
+                Button(
+                    onClick = {
+                        onLoginClick(email.trim(), password)
+                    },
+                    modifier = Modifier.fillMaxWidth(),
+                    enabled = !isLoading &&
+                            email.isNotBlank() &&
+                            password.isNotBlank()
+                ) {
+                    if (isLoading) {
+                        CircularProgressIndicator(
+                            modifier = Modifier.size(20.dp),
+                            strokeWidth = 2.dp
+                        )
+                    } else {
+                        Text("Login")
+                    }
+                }
+
+                Spacer(modifier = Modifier.height(16.dp))
+
+                Column(
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    modifier = Modifier.fillMaxWidth()
+                ) {
+                    Text("Belum punya akun? ",
+                        color = Color.Gray,)
+
+                    TextButton(
+                        onClick = onSignUpClick,
+                        enabled = !isLoading
+                    ) {
+                        Text("Sign Up")
+                    }
+                }
             }
         }
     }
