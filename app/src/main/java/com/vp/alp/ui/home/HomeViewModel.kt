@@ -46,6 +46,31 @@ class HomeViewModel(
         }
     }
 
+    fun createCourse(
+        judul: String,
+        deskripsi: String,
+        gambar: String,
+        pembuatId: Int
+    ) {
+        viewModelScope.launch {
+            repository.createCourse(
+                judul = judul,
+                deskripsi = deskripsi,
+                gambar = gambar,
+                pembuatId = pembuatId
+            )
+                .onSuccess {
+                    loadCourses()
+                }
+                .onFailure { e ->
+                    _uiState.update {
+                        it.copy(
+                            errorMessage = e.toUserMessage()
+                        )
+                    }
+                }
+        }
+    }
     companion object {
         val Factory = viewModelFactory {
             initializer { HomeViewModel(ServiceLocator.courseRepository) }

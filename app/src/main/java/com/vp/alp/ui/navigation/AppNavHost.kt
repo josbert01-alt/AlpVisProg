@@ -50,7 +50,9 @@ val bottomNavItems = listOf(
 
 /** Satu-satunya tempat NavController dipegang. Screen hanya menerima callback. */
 @Composable
-fun AppNavHost() {
+fun AppNavHost(
+
+) {
     val navController = rememberNavController()
     val backStackEntry by navController.currentBackStackEntryAsState()
     val currentDestination = backStackEntry?.destination
@@ -62,6 +64,7 @@ fun AppNavHost() {
 
     val authViewModel: AuthViewModel = viewModel(factory = AuthViewModel.Factory)
     val authUiState by authViewModel.uiState.collectAsState()
+    val pembuatId by authViewModel.pembuatId.collectAsState()
 
     Scaffold(
         // insets (status bar) diurus Scaffold milik masing-masing screen
@@ -156,6 +159,7 @@ fun AppNavHost() {
             //home
             composable<HomeRoute> {
                 HomeScreen(
+                    pembuatId = pembuatId ?: 0,
                     onCourseClick = { courseId -> navController.navigate(CourseClassRoute(courseId)) },
                 )
             }

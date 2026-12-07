@@ -1,6 +1,7 @@
 package com.vp.alp.data.remote
 
 import com.vp.alp.data.remote.dto.CourseDto
+import com.vp.alp.data.remote.dto.CreateCourseRequest
 import com.vp.alp.domain.model.Auth
 import com.vp.alp.domain.model.Login
 import com.vp.alp.domain.model.Register
@@ -19,6 +20,10 @@ interface AlpApi {
     @GET("courses")
     suspend fun getCourses(): List<CourseDto>
 
+    @POST("courses")
+    suspend fun createCourse(
+        @Body request: CreateCourseRequest
+    ): CourseDto
 
     @POST("auth/register")
     suspend fun register( @Body request: Register): Response<Auth>
