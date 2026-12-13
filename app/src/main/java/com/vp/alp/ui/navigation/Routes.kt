@@ -29,3 +29,8 @@ data object LoginRoute
 @Serializable
 data object SignUpRoute
 
+@Serializable
+data class TopicRoute(
+    val courseId: Int,
+    val courseName: String
+)

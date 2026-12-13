@@ -30,6 +30,7 @@ import com.vp.alp.ui.comingsoon.ComingSoonScreen
 import com.vp.alp.ui.home.HomeScreen
 import com.vp.alp.ui.loginRegister.LoginScreen
 import com.vp.alp.ui.loginRegister.SignUpScreen
+import com.vp.alp.ui.topic.TopicScreen
 import com.vp.alp.viewmodels.AuthAction
 import com.vp.alp.viewmodels.AuthUiState
 import com.vp.alp.viewmodels.AuthViewModel
@@ -160,8 +161,14 @@ fun AppNavHost(
             composable<HomeRoute> {
                 HomeScreen(
                     pembuatId = pembuatId ?: 0,
-                    onCourseClick = { courseId -> navController.navigate(CourseClassRoute(courseId)) },
-                )
+                    onCourseClick = { course ->
+                        navController.navigate(
+                            TopicRoute(
+                                courseId = course.id,
+                                courseName = course.judul
+                            )
+                        )
+                    },               )
             }
             composable<SearchRoute> {
                 ComingSoonScreen(title = "Search")
@@ -172,11 +179,18 @@ fun AppNavHost(
             composable<ProfileRoute> {
                 ComingSoonScreen(title = "My Profile")
             }
-            composable<CourseClassRoute> { entry ->
-                val route = entry.toRoute<CourseClassRoute>()
-                ComingSoonScreen(
-                    title = "Course Class #${route.courseId}",
-                    onBackClick = { navController.navigateUp() },
+            composable<TopicRoute> { entry ->
+                val route = entry.toRoute<TopicRoute>()
+
+                TopicScreen(
+                    courseId = route.courseId,
+                    courseName = route.courseName,
+                    onBackClick = {
+                        navController.navigateUp()
+                    },
+                    onTopicClick = { topicId ->
+                        // Navigasi ke halaman detail topic
+                    }
                 )
             }
         }

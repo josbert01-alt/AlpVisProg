@@ -5,6 +5,7 @@ import com.vp.alp.BuildConfig
 import com.vp.alp.data.remote.AlpApi
 import com.vp.alp.data.repository.AuthRepository
 import com.vp.alp.data.repository.CourseRepository
+import com.vp.alp.data.repository.TopicRepository
 import kotlinx.serialization.json.Json
 import okhttp3.MediaType.Companion.toMediaType
 import okhttp3.OkHttpClient
@@ -42,4 +43,6 @@ object ServiceLocator {
     val courseRepository: CourseRepository by lazy { CourseRepository(api) }
 
     val authRepository: AuthRepository by lazy { AuthRepository(api)}
+
+    val topicRepository: TopicRepository by lazy { TopicRepository(api) }
 }
