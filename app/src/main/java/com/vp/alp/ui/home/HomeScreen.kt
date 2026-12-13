@@ -25,6 +25,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.vp.alp.domain.model.Course
 import com.vp.alp.ui.components.CourseListItem
 import com.vp.alp.ui.components.ErrorBox
 import com.vp.alp.ui.components.LoadingBox
@@ -35,7 +36,7 @@ import com.vp.alp.ui.widget.AddCourseDialog
 @Composable
 fun HomeScreen(
     pembuatId: Int,
-    onCourseClick: (Int) -> Unit,
+    onCourseClick: (Course) -> Unit,
     viewModel: HomeViewModel = viewModel(factory = HomeViewModel.Factory),
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
@@ -88,7 +89,7 @@ fun HomeScreen(
 @Composable
 fun HomeContent(
     state: HomeUiState,
-    onCourseClick: (Int) -> Unit,
+    onCourseClick: (Course) -> Unit,
     onRetry: () -> Unit,
     onAddCourse: () -> Unit,
 ) {
@@ -127,7 +128,7 @@ fun HomeContent(
                 items(state.courses, key = { it.id }) { course ->
                     CourseListItem(
                         course = course,
-                        onClick = { onCourseClick(course.id) },
+                        onClick = { onCourseClick(course) },
                     )
                 }
             }
