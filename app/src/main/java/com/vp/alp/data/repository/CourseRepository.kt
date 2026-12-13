@@ -1,6 +1,7 @@
 package com.vp.alp.data.repository
 
 import com.vp.alp.data.remote.AlpApi
+import com.vp.alp.data.remote.dto.CreateCourseRequest
 import com.vp.alp.domain.model.Course
 import com.vp.alp.util.safeCall
 
@@ -13,5 +14,22 @@ class CourseRepository(private val api: AlpApi) {
     /** Semua course untuk Menu Utama. */
     suspend fun getCourses(): Result<List<Course>> = safeCall {
         api.getCourses().map { it.toDomain() }
+    }
+
+    suspend fun createCourse(
+        judul: String,
+        deskripsi: String,
+        gambar: String,
+        pembuatId: Int
+    ): Result<Course> = safeCall {
+
+        api.createCourse(
+            CreateCourseRequest(
+                judul = judul,
+                deskripsi = deskripsi,
+                gambar = gambar.ifBlank { null },
+                pembuatId = pembuatId
+            )
+        ).toDomain()
     }
 }

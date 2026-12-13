@@ -20,3 +20,10 @@ data class PembuatDto(
     val id: Int,
     val nama: String,
 )
+@Serializable
+data class CreateCourseRequest(
+    val judul: String,
+    val deskripsi: String,
+    val gambar: String? = null,
+    val pembuatId: Int
+)
