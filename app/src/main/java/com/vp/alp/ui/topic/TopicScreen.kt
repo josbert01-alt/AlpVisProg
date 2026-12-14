@@ -51,11 +51,14 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import com.vp.alp.ui.components.ErrorBox
 import com.vp.alp.ui.components.LoadingBox
 import com.vp.alp.ui.widget.AddTopicDialog
+import com.vp.alp.ui.components.CourseInfoHeader
 
 @Composable
 fun TopicScreen(
     courseId: Int,
     courseName: String,
+    courseDeskripsi: String,
+    courseGambarUrl: String?,
     onBackClick: () -> Unit,
     onTopicClick: (Int) -> Unit,
     viewModel: TopicViewModel = viewModel(
@@ -77,6 +80,8 @@ fun TopicScreen(
     TopicContent(
         state = state,
         courseName = courseName,
+        courseDeskripsi = courseDeskripsi,
+        courseGambarUrl = courseGambarUrl,
         onTopicClick = onTopicClick,
         onRetry = {
             viewModel.loadTopics(courseId)
@@ -132,6 +137,8 @@ fun TopicScreen(
 fun TopicContent(
     state: TopicUiState,
     courseName: String,
+    courseDeskripsi: String,
+    courseGambarUrl: String?,
     onBackClick: () -> Unit,
     onTopicClick: (Int) -> Unit,
     onRetry: () -> Unit,
@@ -198,6 +205,11 @@ fun TopicContent(
                     Column(
                         horizontalAlignment = Alignment.CenterHorizontally
                     ) {
+                        CourseInfoHeader(
+                          gambarUrl = courseGambarUrl,
+                          deskripsi = courseDeskripsi,
+                          modifier = Modifier.padding(16.dp)
+                        )
                         Icon(
                             imageVector = Icons.Default.MenuBook,
                             contentDescription = null,
@@ -228,6 +240,10 @@ fun TopicContent(
                     verticalArrangement = Arrangement.spacedBy(12.dp)
                 ) {
                     item {
+                        CourseInfoHeader(
+                          gambarUrl = courseGambarUrl,
+                          deskripsi = courseDeskripsi
+                        )
                         Text(
                             text = "Daftar Materi",
                             style = MaterialTheme.typography.titleMedium,
