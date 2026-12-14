@@ -32,5 +32,7 @@ data object SignUpRoute
 @Serializable
 data class TopicRoute(
     val courseId: Int,
-    val courseName: String
+    val courseName: String,
+    val courseDeskripsi: String,
+    val courseGambarUrl: String? = null,
 )

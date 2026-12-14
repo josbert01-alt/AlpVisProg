@@ -165,7 +165,9 @@ fun AppNavHost(
                         navController.navigate(
                             TopicRoute(
                                 courseId = course.id,
-                                courseName = course.judul
+                                courseName = course.judul,
+                                courseDeskripsi = course.deskripsi,
+                                courseGambarUrl = course.gambarUrl,                                
                             )
                         )
                     },               )
@@ -185,6 +187,8 @@ fun AppNavHost(
                 TopicScreen(
                     courseId = route.courseId,
                     courseName = route.courseName,
+                    courseDeskripsi = route.courseDeskripsi,
+                    courseGambarUrl = route.courseGambarUrl,
                     onBackClick = {
                         navController.navigateUp()
                     },

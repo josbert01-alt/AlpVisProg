@@ -3,6 +3,7 @@ package com.vp.alp.ui.components
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
@@ -67,5 +68,26 @@ fun CourseListItem(course: Course, onClick: () -> Unit, modifier: Modifier = Mod
                 )
             }
         }
+    }
+}
+
+/** Info course (gambar + deskripsi) di bagian atas halaman Topic. */
+@Composable
+fun CourseInfoHeader(gambarUrl: String?, deskripsi: String, modifier: Modifier = Modifier) {
+    Column(modifier = modifier.fillMaxWidth()) {
+        RemoteImage(
+            url = gambarUrl,
+            contentDescription = null,
+            modifier = Modifier
+                .fillMaxWidth()
+                .aspectRatio(16f / 9f)
+                .clip(RoundedCornerShape(12.dp)),
+        )
+        Spacer(Modifier.height(12.dp))
+        Text(
+            text = deskripsi.ifEmpty { "Belum ada deskripsi." },
+            style = MaterialTheme.typography.bodyMedium,
+        )
+        Spacer(Modifier.height(16.dp))
     }
 }
