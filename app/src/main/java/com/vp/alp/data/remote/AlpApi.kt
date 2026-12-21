@@ -28,11 +28,15 @@ interface AlpApi {
         @Body request: CreateCourseRequest
     ): CourseDto
 
+
+
     @POST("auth/register")
     suspend fun register(@Body request: Register): Response<Auth>
 
     @POST("auth/login")
     suspend fun login(@Body request: Login): Response<Auth>
+
+
 
     @GET("topics/course/{courseId}")
     suspend fun getTopics(

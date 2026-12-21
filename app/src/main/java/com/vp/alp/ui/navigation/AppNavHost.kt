@@ -1,5 +1,6 @@
 package com.vp.alp.ui.navigation
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.padding
@@ -18,6 +19,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavDestination.Companion.hasRoute
@@ -68,13 +70,17 @@ fun AppNavHost(
     val pembuatId by authViewModel.pembuatId.collectAsState()
 
     Scaffold(
+
         // insets (status bar) diurus Scaffold milik masing-masing screen
         contentWindowInsets = WindowInsets(0, 0, 0, 0),
         bottomBar = {
             if (showBottomBar) {
-                NavigationBar {
+                NavigationBar (
+                    containerColor = Color.White // warna background navigasi bawah
+                ) {
                     bottomNavItems.forEach { item ->
                         NavigationBarItem(
+
                             selected = currentDestination?.hasRoute(item.route::class) == true,
                             onClick = {
                                 navController.navigate(item.route) {
@@ -84,7 +90,8 @@ fun AppNavHost(
                                     restoreState = true
                                 }
                             },
-                            icon = { Icon(item.icon, contentDescription = item.label) },
+                            icon = { Icon(item.icon, contentDescription = item.label,
+                                tint = Color(0xff2a5835)) },
                             label = { Text(item.label) },
                         )
                     }
