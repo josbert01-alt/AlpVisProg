@@ -60,11 +60,11 @@ fun TopicScreen(
     courseDeskripsi: String,
     courseGambarUrl: String?,
     onBackClick: () -> Unit,
-    onTopicClick: (Int) -> Unit,
+    onTopicClick: (Int, String) -> Unit,
     viewModel: TopicViewModel = viewModel(
         factory = TopicViewModel.Factory
     )
-) {
+){
     val state by viewModel.uiState.collectAsStateWithLifecycle()
 
     // State untuk dialog
@@ -140,7 +140,7 @@ fun TopicContent(
     courseDeskripsi: String,
     courseGambarUrl: String?,
     onBackClick: () -> Unit,
-    onTopicClick: (Int) -> Unit,
+    onTopicClick: (Int, String) -> Unit,
     onRetry: () -> Unit,
     onAddTopic: () -> Unit
 ) {
@@ -266,7 +266,10 @@ fun TopicContent(
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .clickable {
-                                    onTopicClick(topic.id)
+                                    onTopicClick(
+                                        topic.id,
+                                        topic.judul
+                                    )
                                 },
                             shape = RoundedCornerShape(16.dp),
                             colors = CardDefaults.cardColors(
