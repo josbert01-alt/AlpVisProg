@@ -1,4 +1,4 @@
-package com.vp.alp.ui.navigation
+    package com.vp.alp.ui.navigation
 
 import kotlinx.serialization.Serializable
 
@@ -36,3 +36,10 @@ data class TopicRoute(
     val courseDeskripsi: String,
     val courseGambarUrl: String? = null,
 )
+
+
+    @Serializable
+    data class PageRoute(
+        val topikId: Int,
+        val topicTitle: String
+    )

@@ -2,8 +2,10 @@ package com.vp.alp.data.repository
 
 import com.vp.alp.BuildConfig
 import com.vp.alp.data.remote.dto.CourseDto
+import com.vp.alp.data.remote.dto.PageDto
 import com.vp.alp.data.remote.dto.TopicDto
 import com.vp.alp.domain.model.Course
+import com.vp.alp.domain.model.Page
 import com.vp.alp.domain.model.Topic
 
 // server cuma kirim path (contoh: "uploads/art.jpg"), jadi digabung dengan alamat server
@@ -25,5 +27,15 @@ fun TopicDto.toDomain(): Topic {
         gambar = gambar,
         urutan = urutan,
         courseId = courseId
+    )
+}
+
+fun PageDto.toDomain(): Page {
+    return Page(
+        id = id,
+        judul = judul,
+        isi = isi,
+        gambarUrl = gambar,
+        urutan = urutan
     )
 }

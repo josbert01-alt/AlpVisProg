@@ -21,6 +21,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavDestination.Companion.hasRoute
 import androidx.navigation.compose.NavHost
@@ -36,7 +37,8 @@ import com.vp.alp.ui.topic.TopicScreen
 import com.vp.alp.viewmodels.AuthAction
 import com.vp.alp.viewmodels.AuthUiState
 import com.vp.alp.viewmodels.AuthViewModel
-
+import com.vp.alp.ui.page.PageScreen
+import com.vp.alp.ui.page.PageViewModel
 /** Satu tombol di bottom navigation. */
 data class BottomNavItem(
     val label: String,
@@ -199,8 +201,67 @@ fun AppNavHost(
                     onBackClick = {
                         navController.navigateUp()
                     },
-                    onTopicClick = { topicId ->
-                        // Navigasi ke halaman detail topic
+                    onTopicClick = { topicId, topicTitle ->
+                        navController.navigate(
+                            PageRoute(
+                                topikId = topicId,
+                                topicTitle = topicTitle
+                            )
+                        )
+                    }
+                )
+            }
+            composable<PageRoute> { entry ->
+                val route = entry.toRoute<PageRoute>()
+                val viewModel: PageViewModel = viewModel(factory = PageViewModel.Factory)
+                val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+
+                LaunchedEffect(route.topikId) {
+                    viewModel.loadPages(route.topikId)
+                }
+
+                PageScreen(
+                    topicTitle = route.topicTitle,
+                    pages = uiState.pages,
+                    currentIndex = uiState.currentIndex,
+                    isOwner = uiState.isOwner,
+                    isLoading = uiState.isLoading,
+                    errorMessage = uiState.errorMessage,
+                    onRetry = {
+                        viewModel.loadPages(route.topikId)
+                    },
+                    onBack = {
+                        navController.navigateUp()
+                    },
+                    onPrevious = {
+                        viewModel.previousPage()
+                    },
+                    onNext = {
+                        viewModel.nextPage()
+                    },
+                    onSavePage = { selectedPage, title, desc, image ->
+                        if (selectedPage == null) {
+                            viewModel.createPage(
+                                judul = title,
+                                isi = desc,
+                                gambar = image,
+                                topikId = route.topikId
+                            )
+                        } else {
+                            viewModel.updatePage(
+                                page = selectedPage,
+                                judul = title,
+                                isi = desc,
+                                gambar = image,
+                                topikId = route.topikId
+                            )
+                        }
+                    },
+                    onDeletePage = { page ->
+                        viewModel.deletePage(
+                            page = page,
+                            topikId = route.topikId
+                        )
                     }
                 )
             }
