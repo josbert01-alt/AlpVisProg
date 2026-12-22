@@ -43,3 +43,6 @@ data class TopicRoute(
         val topikId: Int,
         val topicTitle: String
     )
+
+    @Serializable
+    data class FeedbackRoute(val topikId: Int)
