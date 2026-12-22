@@ -2,9 +2,11 @@ package com.vp.alp.data.repository
 
 import com.vp.alp.BuildConfig
 import com.vp.alp.data.remote.dto.CourseDto
+import com.vp.alp.data.remote.dto.FeedbackDto
 import com.vp.alp.data.remote.dto.PageDto
 import com.vp.alp.data.remote.dto.TopicDto
 import com.vp.alp.domain.model.Course
+import com.vp.alp.domain.model.Feedback
 import com.vp.alp.domain.model.Page
 import com.vp.alp.domain.model.Topic
 
@@ -37,5 +39,15 @@ fun PageDto.toDomain(): Page {
         isi = isi,
         gambarUrl = gambar,
         urutan = urutan
+    )
+}
+
+fun FeedbackDto.toDomain(): Feedback {
+    return Feedback(
+        id = id,
+        userId = userId,
+        topikId = topikId,
+        isiPesan = isiPesan,
+        balasan = balasan,
     )
 }

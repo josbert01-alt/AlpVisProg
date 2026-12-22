@@ -4,6 +4,7 @@ import com.vp.alp.data.remote.dto.CourseDto
 import com.vp.alp.data.remote.dto.CreateCourseRequest
 import com.vp.alp.data.remote.dto.CreatePageRequest
 import com.vp.alp.data.remote.dto.CreateTopicRequest
+import com.vp.alp.data.remote.dto.FeedbackDto
 import com.vp.alp.data.remote.dto.PageDto
 import com.vp.alp.data.remote.dto.PageResponseDto
 import com.vp.alp.data.remote.dto.TopicDto
@@ -73,4 +74,10 @@ interface AlpApi {
     suspend fun deletePage(
         @Path("id") id: Int
     ): retrofit2.Response<Unit>
+
+
+    @GET("feedbacks/topik/{topikId}")
+    suspend fun getFeedbacks(@Path("topikId") topikId: Int): List<FeedbackDto>
+
+
 }

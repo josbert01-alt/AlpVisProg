@@ -30,6 +30,7 @@ import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.toRoute
 import com.vp.alp.ui.comingsoon.ComingSoonScreen
+import com.vp.alp.ui.feedback.FeedbackScreen
 import com.vp.alp.ui.home.HomeScreen
 import com.vp.alp.ui.loginRegister.LoginScreen
 import com.vp.alp.ui.loginRegister.SignUpScreen
@@ -263,6 +264,15 @@ fun AppNavHost(
                             topikId = route.topikId
                         )
                     }
+                )
+            }
+            composable<FeedbackRoute> { entry ->
+                // Bongkar isi tiket (ambil topikId yang dikirim)
+                val route = entry.toRoute<FeedbackRoute>()
+
+                // Panggil screen-nya sambil menyetor topikId
+                FeedbackScreen(
+                    topikId = route.topikId
                 )
             }
         }
