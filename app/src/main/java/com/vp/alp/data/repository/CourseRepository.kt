@@ -16,6 +16,11 @@ class CourseRepository(private val api: AlpApi) {
         api.getCourses().map { it.toDomain() }
     }
 
+    /** Cari course berdasarkan judul, untuk halaman Search. */
+    suspend fun searchCourses(search: String): Result<List<Course>> = safeCall {
+        api.searchCourses(search).map { it.toDomain() }
+    }
+
     suspend fun createCourse(
         judul: String,
         deskripsi: String,

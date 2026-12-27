@@ -46,3 +46,6 @@ data class TopicRoute(
 
     @Serializable
     data class FeedbackRoute(val topikId: Int)
+
+@Serializable
+data object EditProfileRoute
