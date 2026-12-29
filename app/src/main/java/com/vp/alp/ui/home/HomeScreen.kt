@@ -103,11 +103,6 @@ fun HomeContent(
         containerColor = Color(0xFFe6eef5),
         topBar = {
             TopAppBar(title = { Text("Course",
-            modifier = Modifier
-//                .padding(horizontal = 5.dp)
-//                .background(color = Color(0xffffebb9), shape = RoundedCornerShape(30))
-//                .padding(horizontal = 6.dp)
-            ,
             fontWeight = Bold,
             color = Color.White
         )},

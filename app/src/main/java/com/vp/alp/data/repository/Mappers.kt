@@ -49,5 +49,7 @@ fun FeedbackDto.toDomain(): Feedback {
         topikId = topikId,
         isiPesan = isiPesan,
         balasan = balasan,
+        namauser = this.user?.nama ?: "Anonim",
+        courseOwnerId = this.topik?.course?.pembuatId
     )
 }

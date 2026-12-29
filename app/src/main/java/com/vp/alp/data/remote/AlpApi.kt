@@ -2,11 +2,13 @@ package com.vp.alp.data.remote
 
 import com.vp.alp.data.remote.dto.CourseDto
 import com.vp.alp.data.remote.dto.CreateCourseRequest
+import com.vp.alp.data.remote.dto.CreateFeedbackRequest
 import com.vp.alp.data.remote.dto.CreatePageRequest
 import com.vp.alp.data.remote.dto.CreateTopicRequest
 import com.vp.alp.data.remote.dto.FeedbackDto
 import com.vp.alp.data.remote.dto.PageDto
 import com.vp.alp.data.remote.dto.PageResponseDto
+import com.vp.alp.data.remote.dto.ReplyFeedbackRequest
 import com.vp.alp.data.remote.dto.TopicDto
 import com.vp.alp.data.remote.dto.UpdatePageRequest
 import com.vp.alp.domain.model.Auth
@@ -16,6 +18,7 @@ import retrofit2.Response
 import retrofit2.http.Body
 import retrofit2.http.DELETE
 import retrofit2.http.GET
+import retrofit2.http.PATCH
 import retrofit2.http.POST
 import retrofit2.http.PUT
 import retrofit2.http.Path
@@ -79,5 +82,14 @@ interface AlpApi {
     @GET("feedbacks/topik/{topikId}")
     suspend fun getFeedbacks(@Path("topikId") topikId: Int): List<FeedbackDto>
 
+    @POST("feedbacks")
+    suspend fun createFeedback(
+        @Body request: CreateFeedbackRequest
+    ): FeedbackDto
 
+    @PATCH("feedbacks/{id}/reply")
+    suspend fun replyFeedback(
+        @Path("id") id: Int,
+        @Body request: ReplyFeedbackRequest
+    ): FeedbackDto
 }

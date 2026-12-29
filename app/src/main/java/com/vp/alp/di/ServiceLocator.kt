@@ -15,6 +15,7 @@ import retrofit2.Retrofit
 import retrofit2.converter.kotlinx.serialization.asConverterFactory
 import android.content.Context
 import com.vp.alp.data.local.TokenManager
+import com.vp.alp.data.repository.FeedbackRepository
 import okhttp3.Interceptor
 
 /**
@@ -90,6 +91,10 @@ object ServiceLocator {
 
     val pageRepository: PageRepository by lazy {
         PageRepository(api)
+    }
+
+    val feedbackRepository: FeedbackRepository by lazy {
+        FeedbackRepository(api)
     }
 }
 

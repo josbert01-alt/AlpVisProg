@@ -5,5 +5,7 @@ data class Feedback (
     val userId: Int,
     val topikId: Int,
     val isiPesan: String,
-    val balasan: String?
+    val balasan: String?,
+    val namauser: String,
+    val courseOwnerId: Int? = null
 )
