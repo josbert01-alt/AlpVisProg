@@ -6,22 +6,30 @@ import com.vp.alp.data.remote.dto.CreateFeedbackRequest
 import com.vp.alp.data.remote.dto.CreatePageRequest
 import com.vp.alp.data.remote.dto.CreateTopicRequest
 import com.vp.alp.data.remote.dto.FeedbackDto
+import com.vp.alp.data.remote.dto.IkutiRequest
 import com.vp.alp.data.remote.dto.PageDto
 import com.vp.alp.data.remote.dto.PageResponseDto
+import com.vp.alp.data.remote.dto.ProfileDto
 import com.vp.alp.data.remote.dto.ReplyFeedbackRequest
 import com.vp.alp.data.remote.dto.TopicDto
 import com.vp.alp.data.remote.dto.UpdatePageRequest
+import com.vp.alp.data.remote.dto.UpdateProfileRequest
 import com.vp.alp.domain.model.Auth
 import com.vp.alp.domain.model.Login
 import com.vp.alp.domain.model.Register
+import com.vp.alp.domain.model.StatusIkuti
+import okhttp3.MultipartBody
 import retrofit2.Response
 import retrofit2.http.Body
 import retrofit2.http.DELETE
 import retrofit2.http.GET
+import retrofit2.http.Multipart
 import retrofit2.http.PATCH
 import retrofit2.http.POST
 import retrofit2.http.PUT
+import retrofit2.http.Part
 import retrofit2.http.Path
+import retrofit2.http.Query
 
 /**
  * Daftar endpoint backend ALP (folder backend/). Semua fungsi `suspend` -> aman dipanggil dari coroutine
@@ -32,6 +40,10 @@ interface AlpApi {
     /** Semua course untuk Menu Utama. */
     @GET("courses")
     suspend fun getCourses(): List<CourseDto>
+
+    /** Cari course berdasarkan judul, untuk halaman Search. */
+    @GET("courses")
+    suspend fun searchCourses(@Query("search") search: String): List<CourseDto>
 
     @POST("courses")
     suspend fun createCourse(
@@ -81,6 +93,30 @@ interface AlpApi {
 
     @GET("feedbacks/topik/{topikId}")
     suspend fun getFeedbacks(@Path("topikId") topikId: Int): List<FeedbackDto>
+
+    /** Profil user yang sedang login. */
+    @GET("users/me")
+    suspend fun getMyProfile(): ProfileDto
+
+    @PUT("users/me")
+    suspend fun updateMyProfile(@Body request: UpdateProfileRequest): ProfileDto
+
+    @Multipart
+    @POST("users/me/foto")
+    suspend fun uploadFoto(@Part foto: MultipartBody.Part): ProfileDto
+
+    /** Course yang diikuti user, untuk halaman My Progress. */
+    @GET("enrollments")
+    suspend fun getMyCourses(): List<CourseDto>
+
+    @GET("enrollments/{courseId}")
+    suspend fun getStatusIkuti(@Path("courseId") courseId: Int): StatusIkuti
+
+    @POST("enrollments")
+    suspend fun ikutiCourse(@Body request: IkutiRequest): StatusIkuti
+
+    @DELETE("enrollments/{courseId}")
+    suspend fun berhentiIkuti(@Path("courseId") courseId: Int): StatusIkuti
 
     @POST("feedbacks")
     suspend fun createFeedback(

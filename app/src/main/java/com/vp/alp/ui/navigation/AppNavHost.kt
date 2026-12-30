@@ -24,16 +24,21 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavDestination.Companion.hasRoute
+import androidx.navigation.NavController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.toRoute
-import com.vp.alp.ui.comingsoon.ComingSoonScreen
 import com.vp.alp.ui.feedback.FeedbackScreen
 import com.vp.alp.ui.home.HomeScreen
 import com.vp.alp.ui.loginRegister.LoginScreen
 import com.vp.alp.ui.loginRegister.SignUpScreen
+import com.vp.alp.domain.model.Course
+import com.vp.alp.ui.search.SearchScreen
+import com.vp.alp.ui.profile.EditProfileScreen
+import com.vp.alp.ui.profile.ProfileScreen
+import com.vp.alp.ui.progress.ProgressScreen
 import com.vp.alp.ui.topic.TopicScreen
 import com.vp.alp.viewmodels.AuthAction
 import com.vp.alp.viewmodels.AuthUiState
@@ -183,14 +188,33 @@ fun AppNavHost(
                     },               )
             }
             composable<SearchRoute> {
-                ComingSoonScreen(title = "Search")
+                SearchScreen(
+                    onCourseClick = { course -> navController.bukaCourse(course) },
+                )
             }
             composable<ProgressRoute> {
-                ComingSoonScreen(title = "My Progress")
+                ProgressScreen(
+                    onCourseClick = { course -> navController.bukaCourse(course) },
+                )
             }
             composable<ProfileRoute> {
-                ComingSoonScreen(title = "My Profile")
+                ProfileScreen(
+                    onEditClick = { navController.navigate(EditProfileRoute) },
+                    onLogout = {
+                        navController.navigate(LoginRoute) {
+                            // buang semua halaman, supaya tombol back tidak kembali ke Profile
+                            popUpTo(navController.graph.id) { inclusive = true }
+                        }
+                    },
+                    onCourseClick = { course -> navController.bukaCourse(course) },
+                )
             }
+            composable<EditProfileRoute> {
+                EditProfileScreen(
+                    onBackClick = { navController.navigateUp() },
+                )
+            }
+
             composable<TopicRoute> { entry ->
                 val route = entry.toRoute<TopicRoute>()
 
@@ -286,3 +310,14 @@ fun AppNavHost(
     }
 }
 
+/** Buka halaman Topic dari sebuah course. Dipakai Search, Profile, dan Progress. */
+private fun NavController.bukaCourse(course: Course) {
+    navigate(
+        TopicRoute(
+            courseId = course.id,
+            courseName = course.judul,
+            courseDeskripsi = course.deskripsi,
+            courseGambarUrl = course.gambarUrl,
+        )
+    )
+}

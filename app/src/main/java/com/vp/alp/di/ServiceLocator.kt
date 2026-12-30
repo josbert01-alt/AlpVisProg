@@ -5,8 +5,10 @@ import com.vp.alp.BuildConfig
 import com.vp.alp.data.remote.AlpApi
 import com.vp.alp.data.repository.AuthRepository
 import com.vp.alp.data.repository.CourseRepository
+import com.vp.alp.data.repository.EnrollmentRepository
 import com.vp.alp.data.repository.PageRepository
 import com.vp.alp.data.repository.TopicRepository
+import com.vp.alp.data.repository.UserRepository
 import kotlinx.serialization.json.Json
 import okhttp3.MediaType.Companion.toMediaType
 import okhttp3.OkHttpClient
@@ -89,6 +91,14 @@ object ServiceLocator {
         TopicRepository(api)
     }
 
+    val userRepository: UserRepository by lazy {
+        UserRepository(api)
+    }
+
+    val enrollmentRepository: EnrollmentRepository by lazy {
+        EnrollmentRepository(api)
+    }
+
     val pageRepository: PageRepository by lazy {
         PageRepository(api)
     }
@@ -97,4 +107,3 @@ object ServiceLocator {
         FeedbackRepository(api)
     }
 }
-

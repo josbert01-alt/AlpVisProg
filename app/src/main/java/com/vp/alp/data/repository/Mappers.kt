@@ -4,14 +4,19 @@ import com.vp.alp.BuildConfig
 import com.vp.alp.data.remote.dto.CourseDto
 import com.vp.alp.data.remote.dto.FeedbackDto
 import com.vp.alp.data.remote.dto.PageDto
+import com.vp.alp.data.remote.dto.ProfileDto
 import com.vp.alp.data.remote.dto.TopicDto
 import com.vp.alp.domain.model.Course
 import com.vp.alp.domain.model.Feedback
 import com.vp.alp.domain.model.Page
+import com.vp.alp.domain.model.Profile
 import com.vp.alp.domain.model.Topic
 
 // server cuma kirim path (contoh: "uploads/art.jpg"), jadi digabung dengan alamat server
-private fun gambar(path: String?) = path?.let { "${BuildConfig.BASE_URL}$it" }
+// kalau isinya sudah alamat lengkap (diketik user di Add Course), dipakai apa adanya
+private fun gambar(path: String?) = path?.let {
+    if (it.startsWith("http")) it else "${BuildConfig.BASE_URL}$it"
+}
 
 fun CourseDto.toDomain() = Course(
     id = id,
@@ -53,3 +58,13 @@ fun FeedbackDto.toDomain(): Feedback {
         courseOwnerId = this.topik?.course?.pembuatId
     )
 }
+
+fun ProfileDto.toDomain() = Profile(
+    id = id,
+    nama = nama,
+    email = email,
+    role = role,
+    fotoUrl = gambar(foto),
+    bio = bio.orEmpty(),
+    courses = courses.map { it.toDomain() },
+)

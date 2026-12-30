@@ -54,6 +54,7 @@ import com.vp.alp.ui.components.ErrorBox
 import com.vp.alp.ui.components.LoadingBox
 import com.vp.alp.ui.widget.AddTopicDialog
 import com.vp.alp.ui.components.CourseInfoHeader
+import com.vp.alp.ui.enrollment.IkutiButton
 
 @Composable
 fun TopicScreen(
@@ -82,6 +83,7 @@ fun TopicScreen(
 
     TopicContent(
         state = state,
+        courseId = courseId,
         courseName = courseName,
         courseDeskripsi = courseDeskripsi,
         courseGambarUrl = courseGambarUrl,
@@ -140,6 +142,7 @@ fun TopicScreen(
 @Composable
 fun TopicContent(
     state: TopicUiState,
+    courseId: Int,
     courseName: String,
     courseDeskripsi: String,
     courseGambarUrl: String?,
@@ -215,6 +218,7 @@ fun TopicContent(
                           deskripsi = courseDeskripsi,
                           modifier = Modifier.padding(16.dp)
                         )
+                        IkutiButton(courseId = courseId)
                         Icon(
                             imageVector = Icons.Default.MenuBook,
                             contentDescription = null,
@@ -249,6 +253,7 @@ fun TopicContent(
                           gambarUrl = courseGambarUrl,
                           deskripsi = courseDeskripsi
                         )
+                        IkutiButton(courseId = courseId)
                         Text(
                             text = "Daftar Materi",
                             style = MaterialTheme.typography.titleMedium,
@@ -355,4 +360,3 @@ fun TopicContent(
         }
     }
 }
-
