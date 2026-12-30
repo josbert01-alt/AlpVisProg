@@ -22,6 +22,7 @@ import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.automirrored.filled.MenuBook
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.ArrowBack
+import androidx.compose.material.icons.filled.ChatBubbleOutline
 import androidx.compose.material.icons.filled.ChevronRight
 import androidx.compose.material.icons.filled.MenuBook
 import androidx.compose.material3.Card
@@ -33,6 +34,7 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -62,6 +64,7 @@ fun TopicScreen(
     courseGambarUrl: String?,
     onBackClick: () -> Unit,
     onTopicClick: (Int, String) -> Unit,
+    onFeedbackClick: (Int) -> Unit,
     viewModel: TopicViewModel = viewModel(
         factory = TopicViewModel.Factory
     )
@@ -85,6 +88,7 @@ fun TopicScreen(
         courseDeskripsi = courseDeskripsi,
         courseGambarUrl = courseGambarUrl,
         onTopicClick = onTopicClick,
+        onFeedbackClick = onFeedbackClick,
         onRetry = {
             viewModel.loadTopics(courseId)
         },
@@ -143,6 +147,7 @@ fun TopicContent(
     courseDeskripsi: String,
     courseGambarUrl: String?,
     onBackClick: () -> Unit,
+    onFeedbackClick:(Int) -> Unit,
     onTopicClick: (Int, String) -> Unit,
     onRetry: () -> Unit,
     onAddTopic: () -> Unit
@@ -326,6 +331,20 @@ fun TopicContent(
                                         color = Color.Gray,
                                         maxLines = 2
                                     )
+
+                                    TextButton(
+                                        onClick = { onFeedbackClick(topic.id) },
+                                        contentPadding = PaddingValues(0.dp),
+                                        modifier = Modifier.height(32.dp)
+                                    ) {
+                                        Icon(
+                                            imageVector = Icons.Default.ChatBubbleOutline,
+                                            contentDescription = "Ulasan",
+                                            modifier = Modifier.size(16.dp)
+                                        )
+                                        Spacer(modifier = Modifier.width(4.dp))
+                                        Text(text = "Ulasan")
+                                    }
                                 }
 
                                 Icon(

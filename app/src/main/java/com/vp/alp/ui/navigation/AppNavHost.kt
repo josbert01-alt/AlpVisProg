@@ -226,6 +226,9 @@ fun AppNavHost(
                     onBackClick = {
                         navController.navigateUp()
                     },
+                    onFeedbackClick = { topicId ->
+                        navController.navigate(FeedbackRoute(topikId = topicId))
+                    },
                     onTopicClick = { topicId, topicTitle ->
                         navController.navigate(
                             PageRoute(
@@ -296,7 +299,11 @@ fun AppNavHost(
 
                 // Panggil screen-nya sambil menyetor topikId
                 FeedbackScreen(
-                    topikId = route.topikId
+                    pembuatId = pembuatId ?: 0,
+                    topikId = route.topikId,
+                    onBackClick = {
+                        navController.popBackStack()
+                    }
                 )
             }
         }

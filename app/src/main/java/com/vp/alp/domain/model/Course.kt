@@ -6,5 +6,5 @@ data class Course(
     val judul: String,
     val deskripsi: String,
     val gambarUrl: String?,
-    val namaPembuat: String,
+    val namaPembuat: String
 )

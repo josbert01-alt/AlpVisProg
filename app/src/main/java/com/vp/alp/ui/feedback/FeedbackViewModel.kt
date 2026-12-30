@@ -2,6 +2,8 @@ package com.vp.alp.ui.feedback
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import androidx.lifecycle.viewmodel.initializer
+import androidx.lifecycle.viewmodel.viewModelFactory
 import com.vp.alp.data.repository.FeedbackRepository
 import com.vp.alp.di.ServiceLocator
 import com.vp.alp.domain.model.Feedback
@@ -24,6 +26,7 @@ class FeedbackViewModel(
     private val _uiState = MutableStateFlow(FeedbackUiState())
     val uiState: StateFlow<FeedbackUiState> = _uiState.asStateFlow()
 
+
     fun loadFeedbacks(topikId: Int) {
         viewModelScope.launch {
             _uiState.update { it.copy(isLoading = true, errorMessage = null) }
@@ -37,4 +40,34 @@ class FeedbackViewModel(
                 }
         }
     }
+
+    fun sendFeedback(userId: Int, topikId: Int, isiPesan: String) {
+        viewModelScope.launch {
+            repository.createFeedback(userId, topikId, isiPesan)
+                .onSuccess { loadFeedbacks(topikId) }
+                .onFailure { error ->
+                    _uiState.update { it.copy(errorMessage = error.message) }
+                }
+        }
+    }
+
+    fun sendReply(feedbackId: Int, topikId: Int, balasan: String) {
+        viewModelScope.launch {
+            repository.replyFeedback(feedbackId, balasan)
+                .onSuccess { loadFeedbacks(topikId) }
+                .onFailure { error ->
+                    _uiState.update { it.copy(errorMessage = error.message) }
+                }
+        }
+    }
+
+    companion object {
+        val Factory = viewModelFactory {
+            initializer {
+                FeedbackViewModel(ServiceLocator.feedbackRepository)
+            }
+        }
+    }
+
 }
+
