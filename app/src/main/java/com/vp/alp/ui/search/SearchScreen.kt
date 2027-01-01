@@ -1,5 +1,6 @@
 package com.vp.alp.ui.search
 
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -39,6 +40,10 @@ fun SearchScreen(
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     var keyword by rememberSaveable { mutableStateOf("") }
+
+    LaunchedEffect(Unit) {
+        if (keyword.isNotBlank()) viewModel.search(keyword)
+    }
 
     SearchContent(
         state = state,

@@ -31,7 +31,7 @@ fun TopicDto.toDomain(): Topic {
         id = id,
         judul = judul,
         deskripsi = deskripsi,
-        gambar = gambar,
+        gambar = gambar(gambar),
         urutan = urutan,
         courseId = courseId
     )
@@ -42,7 +42,7 @@ fun PageDto.toDomain(): Page {
         id = id,
         judul = judul,
         isi = isi,
-        gambarUrl = gambar,
+        gambarUrl = gambar(gambar),
         urutan = urutan
     )
 }

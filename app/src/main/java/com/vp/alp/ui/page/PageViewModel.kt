@@ -1,5 +1,7 @@
 package com.vp.alp.ui.page
 
+import android.content.ContentResolver
+import android.net.Uri
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.initializer
@@ -78,7 +80,8 @@ class PageViewModel(
     fun createPage(
         judul: String,
         isi: String,
-        gambar: String?,
+        contentResolver: ContentResolver,
+        gambarUri: Uri?,
         topikId: Int
     ) {
         _uiState.update { it.copy(isSaving = true, errorMessage = null) }
@@ -87,7 +90,8 @@ class PageViewModel(
             repository.createPage(
                 judul = judul,
                 isi = isi,
-                gambar = gambar,
+                resolver = contentResolver,
+                gambarUri = gambarUri,
                 urutan = urutan,
                 topikId = topikId
             )
@@ -133,7 +137,8 @@ class PageViewModel(
         page: Page,
         judul: String,
         isi: String,
-        gambar: String?,
+        contentResolver: ContentResolver,
+        gambarUri: Uri?,
         topikId: Int
     ) {
         _uiState.update {
@@ -145,7 +150,8 @@ class PageViewModel(
                 id = page.id,
                 judul = judul,
                 isi = isi,
-                gambar = gambar,
+                resolver = contentResolver,
+                gambarUri = gambarUri,
                 urutan = page.urutan
             )
                 .onSuccess {

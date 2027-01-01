@@ -1,5 +1,7 @@
 package com.vp.alp.ui.home
 
+import android.content.ContentResolver
+import android.net.Uri
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.initializer
@@ -28,10 +30,6 @@ class HomeViewModel(
     private val _uiState = MutableStateFlow(HomeUiState())
     val uiState: StateFlow<HomeUiState> = _uiState.asStateFlow()
 
-    init {
-        loadCourses()
-    }
-
     /** Dipanggil saat layar pertama dibuka atau saat user menekan "Coba lagi". */
     fun loadCourses() {
         _uiState.update { it.copy(isLoading = true, errorMessage = null) }
@@ -47,17 +45,19 @@ class HomeViewModel(
     }
 
     fun createCourse(
+        contentResolver: ContentResolver,
         judul: String,
         deskripsi: String,
-        gambar: String,
-        pembuatId: Int
+        gambarUri: Uri?,
+        pembuatId: Int,
     ) {
         viewModelScope.launch {
             repository.createCourse(
+                contentResolver = contentResolver,
                 judul = judul,
                 deskripsi = deskripsi,
-                gambar = gambar,
-                pembuatId = pembuatId
+                gambarUri = gambarUri,
+                pembuatId = pembuatId,
             )
                 .onSuccess {
                     loadCourses()

@@ -1,14 +1,12 @@
 package com.vp.alp.ui.home
 
-import androidx.compose.foundation.background
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -17,9 +15,14 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
-import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
+import android.net.Uri
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.PickVisualMediaRequest
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -49,7 +52,16 @@ fun HomeScreen(
     var showAddCourseDialog by remember { mutableStateOf(false) }
     var courseName by remember { mutableStateOf("") }
     var courseDescription by remember { mutableStateOf("") }
-    var courseImage by remember { mutableStateOf("") }
+    var courseImageUri by remember { mutableStateOf<Uri?>(null) }
+    val context = LocalContext.current
+    val imagePicker = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.PickVisualMedia(),
+    ) { uri -> courseImageUri = uri }
+
+    // dimuat setiap layar dibuka, supaya hasil edit/delete langsung terlihat
+    LaunchedEffect(Unit) {
+        viewModel.loadCourses()
+    }
 
     HomeContent(
         state = state,
@@ -61,15 +73,17 @@ fun HomeScreen(
         AddCourseDialog(
             courseName = courseName,
             courseDescription = courseDescription,
-            courseImage = courseImage,
+            courseImageUri = courseImageUri,
             onNameChange = {
                 courseName = it
             },
             onDescriptionChange = {
                 courseDescription = it
             },
-            onImageChange = {
-                courseImage = it
+            onChooseImage = {
+                imagePicker.launch(
+                    PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)
+                )
             },
             onDismiss = {
                 showAddCourseDialog = false
@@ -78,13 +92,14 @@ fun HomeScreen(
                 viewModel.createCourse(
                     judul = courseName,
                     deskripsi = courseDescription,
-                    gambar = courseImage,
+                    contentResolver = context.contentResolver,
+                    gambarUri = courseImageUri,
                     pembuatId = pembuatId,
                 )
                 showAddCourseDialog = false
                 courseName = ""
                 courseDescription = ""
-                courseImage = ""
+                courseImageUri = null
             }
         )
     }
@@ -103,11 +118,11 @@ fun HomeContent(
         containerColor = Color(0xFFe6eef5),
         topBar = {
             TopAppBar(title = { Text("Course",
-            fontWeight = Bold,
-            color = Color.White
-        )},
-            colors = TopAppBarDefaults.topAppBarColors(
-                containerColor = Color(0xFF92d050)),
+                fontWeight = Bold,
+                color = Color.White
+            )},
+                colors = TopAppBarDefaults.topAppBarColors(
+                    containerColor = Color(0xFF92d050)),
             )},
         floatingActionButton = {
             FloatingActionButton(
@@ -140,7 +155,7 @@ fun HomeContent(
                 contentPadding = PaddingValues(16.dp),
                 verticalArrangement = Arrangement.spacedBy(12.dp),
 
-            ) {
+                ) {
                 items(state.courses, key = { it.id }) { course ->
                     CourseListItem(
                         course = course,

@@ -1,7 +1,6 @@
 package com.vp.alp.data.remote
 
 import com.vp.alp.data.remote.dto.CourseDto
-import com.vp.alp.data.remote.dto.CreateCourseRequest
 import com.vp.alp.data.remote.dto.CreateFeedbackRequest
 import com.vp.alp.data.remote.dto.CreatePageRequest
 import com.vp.alp.data.remote.dto.CreateTopicRequest
@@ -19,6 +18,7 @@ import com.vp.alp.domain.model.Login
 import com.vp.alp.domain.model.Register
 import com.vp.alp.domain.model.StatusIkuti
 import okhttp3.MultipartBody
+import okhttp3.RequestBody
 import retrofit2.Response
 import retrofit2.http.Body
 import retrofit2.http.DELETE
@@ -45,12 +45,38 @@ interface AlpApi {
     @GET("courses")
     suspend fun searchCourses(@Query("search") search: String): List<CourseDto>
 
+    @Multipart
     @POST("courses")
     suspend fun createCourse(
-        @Body request: CreateCourseRequest
+        @Part("judul") judul: RequestBody,
+        @Part("deskripsi") deskripsi: RequestBody,
+        @Part("pembuatId") pembuatId: RequestBody,
+        @Part gambar: MultipartBody.Part?,
     ): CourseDto
 
+    @Multipart
+    @PUT("courses/{id}")
+    suspend fun updateCourse(
+        @Path("id") id: Int,
+        @Part("judul") judul: RequestBody,
+        @Part("deskripsi") deskripsi: RequestBody,
+        @Part gambar: MultipartBody.Part?,
+    ): CourseDto
 
+    @DELETE("courses/{id}")
+    suspend fun deleteCourse(@Path("id") id: Int): Response<Unit>
+
+    @Multipart
+    @PUT("topics/{id}")
+    suspend fun updateTopic(
+        @Path("id") id: Int,
+        @Part("judul") judul: RequestBody,
+        @Part("deskripsi") deskripsi: RequestBody,
+        @Part gambar: MultipartBody.Part?,
+    ): TopicDto
+
+    @DELETE("topics/{id}")
+    suspend fun deleteTopic(@Path("id") id: Int): Response<Unit>
 
     @POST("auth/register")
     suspend fun register(@Body request: Register): Response<Auth>
@@ -58,15 +84,20 @@ interface AlpApi {
     @POST("auth/login")
     suspend fun login(@Body request: Login): Response<Auth>
 
-
-
     @GET("topics/course/{courseId}")
     suspend fun getTopics(
         @Path("courseId") courseId: Int
     ): List<TopicDto>
 
+    @Multipart
     @POST("topics")
-    suspend fun createTopic(@Body request: CreateTopicRequest): TopicDto
+    suspend fun createTopic(
+        @Part("judul") judul: RequestBody,
+        @Part("deskripsi") deskripsi: RequestBody,
+        @Part("urutan") urutan: RequestBody,
+        @Part("courseId") courseId: RequestBody,
+        @Part gambar: MultipartBody.Part?,
+    ): TopicDto
 
 
     @GET("pages/topik/{topikId}")
@@ -74,15 +105,24 @@ interface AlpApi {
         @Path("topikId") topikId: Int
     ): PageResponseDto
 
+    @Multipart
     @POST("pages")
     suspend fun createPage(
-        @Body request: CreatePageRequest
+        @Part("judul") judul: RequestBody,
+        @Part("isi") isi: RequestBody,
+        @Part("urutan") urutan: RequestBody,
+        @Part("topikId") topikId: RequestBody,
+        @Part gambar: MultipartBody.Part?,
     ): PageDto
 
+    @Multipart
     @PUT("pages/{id}")
     suspend fun updatePage(
         @Path("id") id: Int,
-        @Body request: UpdatePageRequest
+        @Part("judul") judul: RequestBody,
+        @Part("isi") isi: RequestBody,
+        @Part("urutan") urutan: RequestBody,
+        @Part gambar: MultipartBody.Part?,
     ): PageDto
 
     @DELETE("pages/{id}")

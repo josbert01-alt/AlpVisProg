@@ -1,5 +1,10 @@
 package com.vp.alp.ui.page
 
+import android.net.Uri
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.PickVisualMediaRequest
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
@@ -28,7 +33,7 @@ fun PageScreen(
     onBack: () -> Unit,
     onPrevious: () -> Unit,
     onNext: () -> Unit,
-    onSavePage: (Page?, String, String, String?) -> Unit,
+    onSavePage: (Page?, String, String, Uri?) -> Unit,
     onDeletePage: (Page) -> Unit,
     onRetry: () -> Unit = {}
 ) {
@@ -40,7 +45,11 @@ fun PageScreen(
 
     var pageTitle by remember { mutableStateOf("") }
     var pageDescription by remember { mutableStateOf("") }
-    var pageImage by remember { mutableStateOf("") }
+    var pageImageUri by remember { mutableStateOf<Uri?>(null) }
+    val context = LocalContext.current
+    val imagePicker = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.PickVisualMedia()
+    ) { uri -> pageImageUri = uri }
 
     var selectedPage by remember { mutableStateOf<Page?>(null) }
 
@@ -128,7 +137,7 @@ fun PageScreen(
                                 selectedPage = null
                                 pageTitle = ""
                                 pageDescription = ""
-                                pageImage = ""
+                                pageImageUri = null
                                 showPageDialog = true
                             },
                             colors = ButtonDefaults.buttonColors(
@@ -196,7 +205,7 @@ fun PageScreen(
                                 selectedPage = page
                                 pageTitle = page.judul
                                 pageDescription = page.isi
-                                pageImage = page.gambarUrl ?: ""
+                                pageImageUri = null
                                 showPageDialog = true
                             }
                         ) {
@@ -223,7 +232,7 @@ fun PageScreen(
                                 selectedPage = null
                                 pageTitle = ""
                                 pageDescription = ""
-                                pageImage = ""
+                                pageImageUri = null
                                 showPageDialog = true
                             }
                         ) {
@@ -271,7 +280,8 @@ fun PageScreen(
         AddPageDialog(
             pageTitle = pageTitle,
             pageDescription = pageDescription,
-            pageImage = pageImage,
+            pageImageUri = pageImageUri,
+            existingImageUrl = selectedPage?.gambarUrl,
             isEdit = isEdit,
             onTitleChange = {
                 pageTitle = it
@@ -279,8 +289,8 @@ fun PageScreen(
             onDescriptionChange = {
                 pageDescription = it
             },
-            onImageChange = {
-                pageImage = it
+            onChooseImage = {
+                imagePicker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
             },
             onDismiss = {
                 showPageDialog = false
@@ -290,7 +300,7 @@ fun PageScreen(
                     selectedPage,
                     pageTitle.trim(),
                     pageDescription.trim(),
-                    pageImage.trim().takeIf { it.isNotBlank() }
+                    pageImageUri
                 )
 
                 showPageDialog = false
