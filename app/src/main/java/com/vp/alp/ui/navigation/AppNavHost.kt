@@ -20,6 +20,7 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
@@ -65,6 +66,7 @@ fun AppNavHost(
 
 ) {
     val navController = rememberNavController()
+    val context = LocalContext.current
     val backStackEntry by navController.currentBackStackEntryAsState()
     val currentDestination = backStackEntry?.destination
 
@@ -182,7 +184,7 @@ fun AppNavHost(
                                 courseId = course.id,
                                 courseName = course.judul,
                                 courseDeskripsi = course.deskripsi,
-                                courseGambarUrl = course.gambarUrl,                                
+                                courseGambarUrl = course.gambarUrl,
                             )
                         )
                     },               )
@@ -267,12 +269,14 @@ fun AppNavHost(
                     onNext = {
                         viewModel.nextPage()
                     },
-                    onSavePage = { selectedPage, title, desc, image ->
+                    onSavePage = { selectedPage, title, desc, imageUri ->
+                        val resolver = context.contentResolver
                         if (selectedPage == null) {
                             viewModel.createPage(
                                 judul = title,
                                 isi = desc,
-                                gambar = image,
+                                contentResolver = resolver,
+                                gambarUri = imageUri,
                                 topikId = route.topikId
                             )
                         } else {
@@ -280,7 +284,8 @@ fun AppNavHost(
                                 page = selectedPage,
                                 judul = title,
                                 isi = desc,
-                                gambar = image,
+                                contentResolver = resolver,
+                                gambarUri = imageUri,
                                 topikId = route.topikId
                             )
                         }

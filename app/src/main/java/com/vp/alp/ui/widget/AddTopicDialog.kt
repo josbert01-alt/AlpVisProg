@@ -1,139 +1,52 @@
 package com.vp.alp.ui.widget
 
+import android.net.Uri
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
+import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import coil3.compose.AsyncImage
 
 @Composable
 fun AddTopicDialog(
     topicName: String,
     topicDescription: String,
-    topicImage: String,
+    topicImageUri: Uri?,
     onNameChange: (String) -> Unit,
     onDescriptionChange: (String) -> Unit,
-    onImageChange: (String) -> Unit,
+    onChooseImage: () -> Unit,
     onDismiss: () -> Unit,
-    onSave: () -> Unit
+    onSave: () -> Unit,
+    isSaving: Boolean = false,
+    title: String = "Add Topic",
+    subtitle: String = "Buat topic baru untuk course",
 ) {
     AlertDialog(
         onDismissRequest = onDismiss,
         shape = RoundedCornerShape(24.dp),
         containerColor = Color.White,
-
-        title = {
-            Column {
-                Text(
-                    text = "Add Topic",
-                    fontSize = 20.sp,
-                    fontWeight = FontWeight.Bold
-                )
-
-                Text(
-                    text = "Buat topic baru untuk course",
-                    fontSize = 12.sp,
-                    color = Color.Gray
-                )
+        title = { Column {
+            Text(title, fontSize = 20.sp, fontWeight = FontWeight.Bold)
+            Text(subtitle, fontSize = 12.sp, color = Color.Gray)
+        } },
+        text = { Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            OutlinedTextField(topicName, onNameChange, modifier = Modifier.fillMaxWidth(), label = { Text("Judul Topic *") }, singleLine = true)
+            OutlinedTextField(topicDescription, onDescriptionChange, modifier = Modifier.fillMaxWidth(), label = { Text("Deskripsi Topic *") }, minLines = 3)
+            Text("Gambar Topic (Opsional)", fontWeight = FontWeight.Bold, fontSize = 13.sp)
+            Button(onClick = onChooseImage, modifier = Modifier.fillMaxWidth()) {
+                Text(if (topicImageUri == null) "Pilih gambar dari galeri" else "Ganti gambar")
             }
-        },
-
-        text = {
-            Column(
-                verticalArrangement = Arrangement.spacedBy(12.dp)
-            ) {
-                Column {
-                    Text(
-                        text = "Judul Topic *",
-                        fontWeight = FontWeight.Bold,
-                        fontSize = 13.sp
-                    )
-
-                    OutlinedTextField(
-                        value = topicName,
-                        onValueChange = onNameChange,
-                        modifier = Modifier.fillMaxWidth(),
-                        shape = RoundedCornerShape(16.dp),
-                        singleLine = true,
-                        placeholder = {
-                            Text("Masukkan judul topic")
-                        }
-                    )
-                }
-
-                Column {
-                    Text(
-                        text = "Deskripsi Topic *",
-                        fontWeight = FontWeight.Bold,
-                        fontSize = 13.sp
-                    )
-
-                    OutlinedTextField(
-                        value = topicDescription,
-                        onValueChange = onDescriptionChange,
-                        modifier = Modifier.fillMaxWidth(),
-                        shape = RoundedCornerShape(16.dp),
-                        minLines = 3,
-                        placeholder = {
-                            Text("Masukkan deskripsi topic")
-                        }
-                    )
-                }
-
-                Column {
-                    Text(
-                        text = "Gambar Topic (Opsional)",
-                        fontWeight = FontWeight.Bold,
-                        fontSize = 13.sp
-                    )
-
-                    OutlinedTextField(
-                        value = topicImage,
-                        onValueChange = onImageChange,
-                        modifier = Modifier.fillMaxWidth(),
-                        shape = RoundedCornerShape(16.dp),
-                        singleLine = true,
-                        placeholder = {
-                            Text("Masukkan URL gambar")
-                        }
-                    )
-                }
-            }
-        },
-
-        confirmButton = {
-            Button(
-                onClick = onSave,
-                enabled = topicName.isNotBlank() &&
-                        topicDescription.isNotBlank(),
-                colors = ButtonDefaults.buttonColors(
-                    containerColor = Color(0xFF405ED0)
-                )
-            ) {
-                Text("Save")
-            }
-        },
-
-        dismissButton = {
-            TextButton(
-                onClick = onDismiss
-            ) {
-                Text(
-                    text = "Cancel",
-                    color = Color(0xFF405ED0)
-                )
-            }
-        }
+            if (topicImageUri != null) AsyncImage(model = topicImageUri, contentDescription = "Preview gambar Topic", modifier = Modifier.fillMaxWidth().height(140.dp))
+        } },
+        confirmButton = { Button(onClick = onSave, enabled = topicName.isNotBlank() && topicDescription.isNotBlank() && !isSaving, colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF405ED0))) { Text(if (isSaving) "Uploading..." else "Save") } },
+        dismissButton = { TextButton(onClick = onDismiss, enabled = !isSaving) { Text("Cancel", color = Color(0xFF405ED0)) } }
     )
 }
