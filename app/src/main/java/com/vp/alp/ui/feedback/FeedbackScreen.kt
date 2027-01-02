@@ -1,7 +1,6 @@
 package com.vp.alp.ui.feedback
 
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -32,7 +31,6 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -42,7 +40,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
-import kotlin.math.round
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -152,13 +149,26 @@ fun FeedbackScreen(
                                 }
 
                                 if (pembuatId == feedback.courseOwnerId) {
-                                    TextButton(
-                                        onClick = {
-                                            selectedFeedbackId = feedback.id
-                                            showReplyDialog = true
+                                    Column {
+                                        TextButton(
+                                            onClick = {
+                                                selectedFeedbackId = feedback.id
+                                                showReplyDialog = true
+                                            }
+                                        ) {
+                                            Text("Balas")
                                         }
-                                    ) {
-                                        Text("Balas")
+
+                                        TextButton(
+                                            onClick = {
+                                                selectedFeedbackId = feedback.id
+                                                viewModel.deleteFeedback(selectedFeedbackId, topikId)
+                                            }
+                                        ) {
+                                            Text("delete",
+                                                color = Color.Red)
+                                        }
+
                                     }
                                 }
                             }
@@ -206,7 +216,7 @@ fun AddFeedbackDialog(
     isiPesan: String,
     onMessageChange: (String) -> Unit,
     onDismiss: () -> Unit,
-    onSave: () -> Unit
+    onSave: () -> Unit // unit = void
 ) {
     AlertDialog(
         onDismissRequest = onDismiss,

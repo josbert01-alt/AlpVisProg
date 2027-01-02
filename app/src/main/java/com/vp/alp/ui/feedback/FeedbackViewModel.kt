@@ -7,6 +7,7 @@ import androidx.lifecycle.viewmodel.viewModelFactory
 import com.vp.alp.data.repository.FeedbackRepository
 import com.vp.alp.di.ServiceLocator
 import com.vp.alp.domain.model.Feedback
+import com.vp.alp.ui.feedback.FeedbackUiState
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -31,7 +32,12 @@ class FeedbackViewModel(
         viewModelScope.launch {
             _uiState.update { it.copy(isLoading = true, errorMessage = null) }
 
-            repository.getFeedbacks(topikId)
+//            _uiState.update(fun (data: FeedbackUiState): FeedbackUiState{
+//                val newData = FeedbackUiState(isLoading = false, errorMessage = null, feedbacks = data.feedbacks)
+//                return newData
+
+
+                repository.getFeedbacks(topikId)
                 .onSuccess { list ->
                     _uiState.update { it.copy(isLoading = false, feedbacks = list) }
                 }
@@ -44,6 +50,15 @@ class FeedbackViewModel(
     fun sendFeedback(userId: Int, topikId: Int, isiPesan: String) {
         viewModelScope.launch {
             repository.createFeedback(userId, topikId, isiPesan)
+                .onSuccess { loadFeedbacks(topikId) }
+                .onFailure { error ->
+                    _uiState.update { it.copy(errorMessage = error.message) }
+                }
+        }
+    }
+    fun deleteFeedback(feedbackId: Int, topikId: Int) {
+        viewModelScope.launch {
+            repository.deleteFeedback(feedbackId)
                 .onSuccess { loadFeedbacks(topikId) }
                 .onFailure { error ->
                     _uiState.update { it.copy(errorMessage = error.message) }

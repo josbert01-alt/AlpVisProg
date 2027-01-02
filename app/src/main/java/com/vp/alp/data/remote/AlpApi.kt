@@ -163,6 +163,10 @@ interface AlpApi {
         @Body request: CreateFeedbackRequest
     ): FeedbackDto
 
+    @DELETE("feedbacks/{id}")
+    suspend fun deleteFeedback(@Path("id") id: Int): Response<Unit>
+
+
     @PATCH("feedbacks/{id}/reply")
     suspend fun replyFeedback(
         @Path("id") id: Int,

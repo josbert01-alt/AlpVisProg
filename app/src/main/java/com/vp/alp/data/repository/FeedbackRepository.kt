@@ -25,7 +25,16 @@ class FeedbackRepository (private val api: AlpApi) {
     suspend fun replyFeedback(feedbackId: Int, balasan: String): Result<Feedback> = safeCall {
         api.replyFeedback(
             id = feedbackId,
-            request = ReplyFeedbackRequest(balasan = balasan)
+            request = ReplyFeedbackRequest(
+                balasan = balasan
+            )
         ).toDomain()
     }
+
+    suspend fun deleteFeedback( feedbackId: Int ): Result<Unit> = safeCall {
+        val response = api.deleteFeedback(feedbackId)
+        if (!response.isSuccessful) throw Exception("Gagal menghapus ulasan")
+    }
+
+
 }
